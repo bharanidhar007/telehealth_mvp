@@ -1,0 +1,63 @@
+What’s inside
+
+backend/ — Django project with a small api app:
+
+Models: DoctorProfile, Appointment
+
+Simple DRF viewsets for doctors and appointments
+
+Fixture seed_data.json with one demo patient and one doctor
+
+requirements.txt, Dockerfile, and quickstart README
+
+frontend/ — React (Vite) app:
+
+Lists doctors from backend, can create a demo appointment
+
+Placeholder video consult page embedding Jitsi (/video)
+
+Dockerfile, package.json
+
+docker-compose.yml to run both services in containers
+
+Top-level README.md with setup notes
+
+Important notes & next steps (read before running)
+
+This is a minimal MVP for development/demo purposes. It uses SQLite and a very simple user workflow (no auth flows implemented).
+
+Video consult is a placeholder using Jitsi iframe — replace with a production-ready provider (Twilio/Agora/Jitsi SDK) and configure API keys.
+
+For production you must:
+
+Add proper authentication (JWT/OAuth)
+
+Enforce HTTPS and security settings
+
+Implement provider license verification for doctors
+
+Implement HIPAA/GDPR compliance (logging, encryption at rest, consent flows)
+
+Replace demo patient assignment with real auth and user flows
+
+Quick run (development)
+
+Backend:
+
+cd backend
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py loaddata seed_data.json
+python manage.py runserver
+
+
+Frontend:
+
+cd frontend
+npm install
+npm run dev
+
+
+Open the frontend at http://localhost:3000 (it will query the backend at http://localhost:8000/api/).
